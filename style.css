@@ -309,3 +309,12 @@ ol.checklist li::marker {
     justify-content: center;
   }
 }
+
+/* Tables, notes and printable worksheets */
+.table-wrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.5}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;vertical-align:top;text-align:left}
+th{background:#fffdf8;color:var(--navy)}
+.printable td{min-height:2.2rem}
+.note{border-left:4px solid var(--gold);background:#fffdf8;padding:.8rem 1rem}
+@media print{.site-header,.site-footer,.author-note{display:none}body{background:#fff}main{max-width:none;padding:0}table{font-size:10pt}td{height:1.8rem}}
