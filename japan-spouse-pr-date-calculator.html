@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Japan Spouse PR Date Calculator &amp; Calendar (3+1 or 5+3) — Ky Shepard</title>
+<meta name="description" content="Free private calculator for Japan spouse permanent residency: 3+1 by 31 March 2027 or 5+3 after, the 3-month certificate window, and a downloadable .ics calendar. ISA sources checked 14 December 2026.">
+<link rel="canonical" href="https://kyshepard-books.github.io/japan-spouse-pr-date-calculator.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.tool{border:1px solid var(--line);border-left:4px solid var(--gold);background:#fffdf8;padding:1.1rem 1.25rem;margin:1.5rem 0}
+.tool label{display:block;font-weight:700;color:var(--navy);margin:.9rem 0 .25rem}
+.tool input{font:inherit;padding:.55rem;width:100%;max-width:18rem;border:1px solid #777;border-radius:.3rem;background:#fff;color:var(--ink)}
+.tool button{font:inherit;padding:.6rem 1rem;margin:.9rem .5rem .4rem 0;border:2px solid var(--navy);border-radius:.3rem;background:var(--navy);color:var(--paper);cursor:pointer}
+.tool button[disabled]{background:#777;border-color:#777;cursor:not-allowed}
+.tool :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.small{font-size:.92rem;color:var(--muted)}
+#result:empty{display:none}
+#result{border-top:1px solid var(--line);margin-top:1rem;padding-top:.4rem}
+@media print{.tool button{display:none}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="index.html">Ky Shepard <span class="star">★</span></a><nav class="site-nav"><a href="index.html">Home</a><a href="index.html#articles">Articles</a><a href="checklist.html">Checklist</a><a href="about.html">About</a></nav></div></header>
+<main><article>
+<h1>Japan Spouse Permanent Residency: 3 + 1 or 5 + 3?</h1>
+<p class="standfirst">Free date calculator and calendar · ISA sources checked 14 December 2026</p>
+<p>For spouses of Japanese nationals, permanent residents or special permanent residents. Applications filed by <strong>31 March 2027</strong> use 3 years or more of genuine married life and 1 year or more of continuous residence in Japan for this exception; from <strong>1 April 2027</strong> the revised ISA guideline says 5 and 3. Read the <a href="spouse-pr-march-2027-deadline.html">deadline article</a> first if you want the checks around these dates.</p>
+<p class="note"><strong>Private by design:</strong> the calculation runs entirely in your browser. This page uses no analytics, cookies or browser storage, sends your dates nowhere, and creates the .ics file on your device. <strong>General information, not legal advice.</strong> Meeting the periods does not guarantee permission; ISA decides each case as a whole.</p>
+<div class="tool">
+<form id="form">
+<label for="married">Genuine married life began</label><input id="married" type="date" required aria-describedby="h1"><div class="small" id="h1">Not automatically the wedding-ceremony date if married life began later — use the date you can evidence.</div>
+<label for="resident">Continuous residence in Japan began</label><input id="resident" type="date" required aria-describedby="h2"><div class="small" id="h2">If you had long absences, this tool cannot judge continuity; ask ISA or a qualified professional.</div>
+<label for="filing">Target filing date (optional)</label><input id="filing" type="date" aria-describedby="h3"><div class="small" id="h3">Add this to get the 3-month window for certificates issued in Japan.</div>
+<div><button type="submit">Calculate dates</button><button type="button" id="download" disabled>Download calendar (.ics)</button></div>
+</form>
+<section id="result" aria-live="polite" aria-atomic="true"></section>
+</div>
+<h2>What the calendar contains</h2>
+<p>The .ics file contains all-day reminders for the date both periods are reached, the 31 March 2027 boundary where it applies, the opening of the certificate window, and your target filing date, each with alerts 7 days and 1 day before. Import it into the calendar you already use, then check the imported dates once. If your filing date moves, calculate and download again — Japan-issued certificates can go stale.</p>
+<p>Next, put the papers in <a href="spouse-pr-documents-expiry-safe-order.html">expiry-safe order</a>. Want the dates, document tracker and payment log as fill-in pages? The optional <a href="https://kyshepard.gumroad.com/l/spouse-pr-filing-planner?utm_source=blog&amp;utm_medium=tool&amp;utm_campaign=ics_generator">Spouse Route PR Filing Planner ($19)</a> is on Gumroad. This free tool is complete without it, and neither guarantees permission.</p>
+<h2>Dated rule table</h2>
+<p>The spouse and general periods behind this page are also available as <a href="japan-pr-rule-table.json">JSON</a> and <a href="japan-pr-rule-table.csv">CSV</a>, with a <a href="japan-pr-rule-table-corrections.html">corrections log</a>. Exceptions and full document lists are deliberately not squeezed into that table; the ISA pages prevail.</p>
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://www.moj.go.jp/isa/applications/guide/eizyuu.html">ISA — which guideline applies by filing date</a></li>
+<li><a href="https://www.moj.go.jp/isa/publications/materials/nyukan_nyukan50.html">ISA guideline revised 24 February 2026</a> — spouse 3 + 1.</li>
+<li><a href="https://www.moj.go.jp/isa/10_00279.html">ISA guideline revised 1 October 2026</a> — spouse 5 + 3 for applications from 1 April 2027.</li>
+<li><a href="https://www.moj.go.jp/isa/applications/procedures/zairyu_eijyu01.html">ISA spouse document list</a> — certificates issued in Japan within 3 months.</li>
+</ul>
+<p class="small">Sources checked 14 December 2026. Re-check ISA before filing — pages can change.</p>
+</article></main>
+<footer class="site-footer"><span class="star">★</span> © 2026 Ky Shepard</footer>
+<script>
+// === DATE CORE START ===
+function parseISO(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||""))return null;var p=s.split("-").map(Number),d={y:p[0],m:p[1],d:p[2]};return (d.m>=1&&d.m<=12&&d.d>=1&&d.d<=daysInMonth(d.y,d.m))?d:null;}
+function daysInMonth(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate();}
+function iso(d){return d.y+"-"+String(d.m).padStart(2,"0")+"-"+String(d.d).padStart(2,"0");}
+function cmp(a,b){return iso(a)<iso(b)?-1:iso(a)>iso(b)?1:0;}
+function later(a,b){return cmp(a,b)>=0?a:b;}
+/* Calendar months/years. If the same day does not exist in the target month
+   (e.g. 29 Feb + 3 years, 31 May - 3 months), roll FORWARD to the 1st of the
+   next month. This is deliberately conservative: it never shows an eligibility
+   date, or a certificate date, earlier than the plain calendar anniversary.
+   It is an arithmetic convention, not an ISA ruling on period calculation. */
+function addMonths(d,n){var t=(d.y*12+(d.m-1))+n,y=Math.floor(t/12),m=t-y*12+1;if(d.d>daysInMonth(y,m)){return addMonths({y:y,m:m,d:1},1);}return {y:y,m:m,d:d.d};}
+function addYears(d,n){return addMonths(d,n*12);}
+function addDays(d,n){var x=new Date(Date.UTC(d.y,d.m-1,d.d+n));return {y:x.getUTCFullYear(),m:x.getUTCMonth()+1,d:x.getUTCDate()};}
+function earliestCertificate(filing){var c=addMonths(filing,-3);while(cmp(addMonths(c,3),filing)<0)c=addDays(c,1);return c;}
+function calculate(married,resident,filing){
+ var cut={y:2027,m:3,d:31};
+ var m3=addYears(married,3),r1=addYears(resident,1),oldLater=later(m3,r1);
+ var m5=addYears(married,5),r3=addYears(resident,3),newLater=later(m5,r3);
+ return {cutoff:cut,m3:m3,r1:r1,oldLater:oldLater,oldWithinCutoff:cmp(oldLater,cut)<=0,
+  m5:m5,r3:r3,newLater:newLater,filing:filing,
+  filingWithinCutoff:filing?cmp(filing,cut)<=0:null,
+  filingMeetsOld:filing?cmp(filing,oldLater)>=0:null,
+  filingMeetsNew:filing?cmp(filing,newLater)>=0:null,
+  certificateFrom:filing?earliestCertificate(filing):null};}
+function icsEscape(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");}
+function buildICS(r,stamp){
+ var ev=[];
+ function add(date,title,desc){if(date)ev.push({date:date,title:title,desc:desc});}
+ if(r.oldWithinCutoff){add(r.oldLater,"Japan spouse PR: 3+1 periods both reached (check ISA)","Later of 3 years genuine married life and 1 year continuous residence. General information, not legal advice; meeting periods does not guarantee permission. Confirm current ISA pages.");add(r.cutoff,"Japan spouse PR: last filing date for 3+1 guideline periods","Applications filed from 1 April 2027 use the revised 5+3 spouse periods. Confirm ISA opening days and current pages; do not leave filing to the last day.");}
+ else add(r.newLater,"Japan spouse PR: 5+3 periods both reached (check ISA)","Later of 5 years genuine married life and 3 years continuous residence under the revised guideline. General information, not legal advice; no guarantee of permission.");
+ add(r.certificateFrom,"Japan PR: Japan-issued certificate window opens","ISA: certificates issued in Japan must be submitted within 3 months of issue. This date is counted back from your target filing date; if filing slips, recalculate and re-check every issue date.");
+ add(r.filing,"Japan spouse PR: target filing date","Re-check the current ISA guideline and document list before filing. General information only.");
+ var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Ky Shepard//Spouse PR date tool//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+ ev.forEach(function(e,i){var s=iso(e.date).replace(/-/g,""),end=iso(addDays(e.date,1)).replace(/-/g,"");
+  L.push("BEGIN:VEVENT","UID:spouse-pr-"+s+"-"+i+"@kyshepard.local","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+s,"DTEND;VALUE=DATE:"+end,"SUMMARY:"+icsEscape(e.title),"DESCRIPTION:"+icsEscape(e.desc));
+  ["-P7D","-P1D"].forEach(function(t){L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEscape(e.title),"TRIGGER:"+t,"END:VALARM");});
+  L.push("END:VEVENT");});
+ L.push("END:VCALENDAR");return L.map(foldICS).join("\r\n")+"\r\n";}
+function foldICS(s){var out=[];while(new TextEncoder().encode(s).length>75){var n=75;while(new TextEncoder().encode(s.slice(0,n)).length>75)n--;out.push(s.slice(0,n));s=" "+s.slice(n);}out.push(s);return out.join("\r\n");}
+// === DATE CORE END ===
+
+var $=function(id){return document.getElementById(id);},last=null;
+function fmt(d){return d?iso(d):"—";}
+function run(e){if(e)e.preventDefault();
+ var m=parseISO($("married").value),r=parseISO($("resident").value),f=$("filing").value?parseISO($("filing").value):null,o=$("result");
+ if(!m||!r||($("filing").value&&!f)){o.innerHTML="<p role='alert'><strong>Please enter valid dates</strong> for married life and residence (target filing date is optional, but must be valid if entered).</p>";$("download").disabled=true;last=null;return;}
+ var x=calculate(m,r,f);last=x;var h="";
+ h+="<h2>Your two clocks</h2><ul><li>3 years of genuine married life: <strong>"+fmt(x.m3)+"</strong></li><li>1 year of continuous residence in Japan: <strong>"+fmt(x.r1)+"</strong></li><li>Later of the two: <strong>"+fmt(x.oldLater)+"</strong></li></ul>";
+ if(x.oldWithinCutoff){h+="<p><strong>That later date is on or before 2027-03-31</strong>, so the 3 + 1 periods are arithmetically reached inside the window for applications filed by 31 March 2027. That is only the periods item — it does not mean permission will be granted. Check period of stay, tax/pension/health-insurance timing, documents and the current ISA pages, and leave spare days rather than filing on a boundary date.</p>";}
+ else{h+="<p><strong>That later date is after 2027-03-31.</strong> Do not just add a few weeks: applications filed from 1 April 2027 use the revised periods.</p><ul><li>5 years of genuine married life: <strong>"+fmt(x.m5)+"</strong></li><li>3 years of continuous residence: <strong>"+fmt(x.r3)+"</strong></li><li>Later of the two: <strong>"+fmt(x.newLater)+"</strong></li></ul><p>The revised guideline also has other considerations (for example B1-equivalent Japanese as a factor, understanding of systems and rules, and public burden). Read the ISA text itself.</p>";}
+ if(f){h+="<h2>Your target filing date: "+fmt(f)+"</h2>";
+  if(cmp(f,{y:2026,m:4,d:1})<0)h+="<p>This target is before 2026-04-01. This tool is written for the filing windows described above, so do not use it to judge an earlier application; check the ISA guideline that applied then. Arithmetically, the 3 + 1 periods were <strong>"+(x.filingMeetsOld?"reached by this date":"not yet reached by this date")+"</strong>.</p>";
+  else if(x.filingWithinCutoff)h+="<p>It is on or before 2027-03-31. Periods check against 3 + 1: <strong>"+(x.filingMeetsOld?"reached by this date":"NOT yet reached by this date")+"</strong>. Note: for 2026-04-01 to 2027-03-31 applications, ISA applies the earlier guideline except the income-related parts (revised section 2-4(2) and 2-5(7)) — early filing is not a blanket escape.</p>";
+  else h+="<p>It is after 2027-03-31, so use the revised guideline. Periods check against 5 + 3: <strong>"+(x.filingMeetsNew?"reached by this date":"NOT yet reached by this date")+"</strong> (5 years "+fmt(x.m5)+", 3 years "+fmt(x.r3)+", later "+fmt(x.newLater)+").</p>";
+  h+="<p><strong>Japan-issued certificates:</strong> ISA says every certificate issued in Japan must be submitted <em>within 3 months of its issue date</em>. Counted back from your target, do not obtain them before <strong>"+fmt(x.certificateFrom)+"</strong> — and a few days later is safer. If filing slips even a day, recalculate and re-check every issue date; this tool does not decide how ISA counts a boundary day.</p>";}
+ else h+="<p>Add a target filing date to get the certificate window and a filing-date check.</p>";
+ h+="<p class='small'>Date convention: plain calendar anniversaries. If the same day does not exist (29 February, month ends), the tool rolls forward to the 1st of the next month so it never shows an earlier date. Long absences, what counts as genuine married life or continuous residence, and boundary-day counting are for ISA / a qualified professional — not this tool.</p>";
+ o.innerHTML=h;$("download").disabled=false;}
+$("form").addEventListener("submit",run);
+$("download").addEventListener("click",function(){if(!last)return;
+ var n=new Date(),stamp=n.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+ var blob=new Blob([buildICS(last,stamp)],{type:"text/calendar;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="japan-spouse-pr-dates.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);});
+
+["married","resident","filing"].forEach(function(id){$(id).addEventListener("input",function(){$("download").disabled=true;last=null;});});
+</script>
+</body>
+</html>

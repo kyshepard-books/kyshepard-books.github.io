@@ -1,0 +1,76 @@
+{
+  "title": "Japan permanent residence dated rule table (spouse + general periods)",
+  "publisher": "Ky Shepard",
+  "version": "2026-12-14.1",
+  "checked_date": "2026-12-14",
+  "status": "Current as checked 2026-12-14",
+  "scope": "Spouse and general periods only, primary ISA sources. Exceptions (HSP, long-term resident, refugee, contribution etc.), fees and full document lists deliberately excluded rather than summarised incompletely.",
+  "disclaimer": "General information only, not legal advice. Periods are one item; ISA decides each case as a whole and meeting them does not guarantee permission. Re-check the ISA source before filing.",
+  "rules": [
+    {
+      "route": "spouse",
+      "filing_window_start": "2026-04-01",
+      "filing_window_end": "2027-03-31",
+      "periods": "Genuine married life >=3 years AND continuous residence in Japan >=1 year",
+      "population": "Spouses of Japanese nationals, permanent residents or special permanent residents",
+      "guideline": "ISA guideline revised 2026-02-24; income-related parts only from revised guideline s2-4(2) and s2-5(7)",
+      "notes": "Spouses statutorily not required to meet good-conduct/independent-livelihood requirements; national-interest assessment remains, incl. public-burden consideration s2-5(7). 3-year period of stay treated as longest through 2027-03-31. No household yen threshold stated on pages checked.",
+      "source_url": "https://www.moj.go.jp/isa/publications/materials/nyukan_nyukan50.html",
+      "applicability_source_url": "https://www.moj.go.jp/isa/applications/guide/eizyuu.html",
+      "checked_date": "2026-12-14",
+      "disclaimer": "General information only, not legal advice. Periods are one item; ISA decides each case as a whole and meeting them does not guarantee permission. Re-check the ISA source before filing."
+    },
+    {
+      "route": "spouse",
+      "filing_window_start": "2027-04-01",
+      "filing_window_end": "",
+      "periods": "Genuine married life >=5 years AND continuous residence in Japan >=3 years",
+      "population": "Spouses of Japanese nationals, permanent residents or special permanent residents",
+      "guideline": "ISA guideline revised 2026-10-01",
+      "notes": "Other considerations incl. B1-equivalent Japanese as a factor (spouses not named in non-exhaustive examples where not a factor; no specific test named in text checked), systems/rules understanding by Commissioner-designated method, public burden, school-age children, past improper public-charge payment. Narrow 3-year-period transition: held 3 years on 2027-03-31, first PR application from 2027-04-01, disposition within that period.",
+      "source_url": "https://www.moj.go.jp/isa/10_00279.html",
+      "applicability_source_url": "https://www.moj.go.jp/isa/applications/guide/eizyuu.html",
+      "checked_date": "2026-12-14",
+      "disclaimer": "General information only, not legal advice. Periods are one item; ISA decides each case as a whole and meeting them does not guarantee permission. Re-check the ISA source before filing."
+    },
+    {
+      "route": "general",
+      "filing_window_start": "2026-04-01",
+      "filing_window_end": "2027-03-31",
+      "periods": "In principle continuous residence >=10 years, incl. >=5 years continuously on a work status (excluding Technical Intern Training and Specified Skilled Worker 1) or residence status",
+      "population": "General route (exceptions exist and are not in this table)",
+      "guideline": "ISA guideline revised 2026-02-24; income-related parts only from revised guideline s2-4(2) and s2-5(7)",
+      "notes": "Longest period of stay for current status (3 years treated as longest through 2027-03-31); public obligations not paid within original period in principle evaluated negatively even if paid by application.",
+      "source_url": "https://www.moj.go.jp/isa/publications/materials/nyukan_nyukan50.html",
+      "applicability_source_url": "https://www.moj.go.jp/isa/applications/guide/eizyuu.html",
+      "checked_date": "2026-12-14",
+      "disclaimer": "General information only, not legal advice. Periods are one item; ISA decides each case as a whole and meeting them does not guarantee permission. Re-check the ISA source before filing."
+    },
+    {
+      "route": "general",
+      "filing_window_start": "2027-04-01",
+      "filing_window_end": "",
+      "periods": "In principle continuous residence >=10 years, incl. >=5 years continuously on a work or residence status (work status as defined in revised guideline note 2)",
+      "population": "General route (exceptions exist and are not in this table)",
+      "guideline": "ISA guideline revised 2026-10-01",
+      "notes": "Longest period of stay a consideration, with narrow 3-year transition. Absences in prior 10 years: >=6 months in one trip or >=2 years 6 months total without reasonable reason in principle negative for long-residence item. Income/pension, B1, rules-understanding and other factors in full text; no yen amount stated on page checked.",
+      "source_url": "https://www.moj.go.jp/isa/10_00279.html",
+      "applicability_source_url": "https://www.moj.go.jp/isa/applications/guide/eizyuu.html",
+      "checked_date": "2026-12-14",
+      "disclaimer": "General information only, not legal advice. Periods are one item; ISA decides each case as a whole and meeting them does not guarantee permission. Re-check the ISA source before filing."
+    },
+    {
+      "route": "spouse-documents",
+      "filing_window_start": "",
+      "filing_window_end": "",
+      "periods": "Certificates issued in Japan: submit within 3 months of issue date",
+      "population": "Spouse/child document list (Application 1), page as checked",
+      "guideline": "ISA procedure page, not a guideline period",
+      "notes": "Current list as checked 2026-12-14; ISA may request unlisted documents and list may change for later filings. Resident-tax records 3 years; pension/medical 2 years (see source for scope).",
+      "source_url": "https://www.moj.go.jp/isa/applications/procedures/zairyu_eijyu01.html",
+      "applicability_source_url": "",
+      "checked_date": "2026-12-14",
+      "disclaimer": "General information only, not legal advice. Periods are one item; ISA decides each case as a whole and meeting them does not guarantee permission. Re-check the ISA source before filing."
+    }
+  ]
+}
