@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japan Tax Refund Checker: Will Your Receipt Qualify?</title>
+<meta name="description" content="Since November 2026, visitors to Japan pay the tax first and get it back after a customs check at the airport. Check one receipt against the rules.">
+<link rel="alternate" hreflang="en" href="https://kyshepard-books.github.io/japan-tax-refund-checker.html">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://kyshepard-books.github.io/japan-tax-refund-checker-zh-tw.html">
+<style>body{margin:0;background:#f7f8f8;color:#1f2d36;font:17px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.75rem;line-height:1.3;margin:.4em 0}h2{font-size:1.25rem;margin:2em 0 .5em}
+.box{background:#fff;border:1px solid #d3dade;border-radius:8px;padding:16px;margin:16px 0}label{display:block;font-weight:600;margin:14px 0 4px}
+input,select{font:inherit;width:100%;box-sizing:border-box;padding:10px;border:1px solid #84919a;border-radius:6px;background:#fff;color:inherit}
+small{color:#51606a;display:block}button{font:inherit;font-weight:600;margin-top:18px;padding:12px 18px;border:0;border-radius:6px;background:#1d4e6b;color:#fff;cursor:pointer}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid #e0e6e9}th{width:45%;font-weight:600}
+.ok{color:#1d4e6b;font-weight:700}.bad{color:#a5371f;font-weight:700}a{color:#1d4e6b}li{margin:.4em 0}</style>
+</head>
+<body><main>
+<p><a hreflang="zh-Hant-TW" href="japan-tax-refund-checker-zh-tw.html">繁體中文</a></p>
+<h1>Japan tax refund: will this receipt qualify?</h1>
+<p>Since November 1, 2026, you pay the full price in the shop and get the consumption tax back after customs confirms the goods are leaving with you. Enter one receipt to check it.</p>
+<div class="box">
+<label for="a">Price before tax: clothes, cosmetics, electronics, alcohol and other 10% items (yen)</label><input id="a" type="number" min="0" inputmode="numeric">
+<label for="e">Price before tax: food and soft drinks, the 8% items (yen)</label><input id="e" type="number" min="0" inputmode="numeric">
+<label for="b">Date you bought it</label><input id="b" type="date" min="2026-11-01">
+<label for="d">Date you leave Japan</label><input id="d" type="date" min="2026-11-01">
+<label for="k">Will you still have everything on this receipt, with food, drinks, cosmetics and medicine unopened?</label><select id="k"><option value="y">Yes, all of it</option><option value="n">No, something will be eaten, used up or left behind</option></select>
+<button id="go" type="button">Check this receipt</button>
+</div>
+<div class="box" id="out" aria-live="polite" hidden></div>
+<h2>The receipt rule that catches people</h2>
+<p>Customs checks whole receipts, not single items. If you buy a coat and a box of cookies together and eat the cookies in your hotel, the coat loses its refund too.</p><p>So pay for snacks you plan to eat separately, and don't ask for tax-free on that purchase.</p><p>Clothes, bags and electronics are different. You can use them in Japan as long as you take them home.</p>
+<h2>On the day you fly</h2>
+<ol><li>Keep every tax-free item with you. Don't check your suitcase yet.</li><li>Scan your passport at a customs terminal in the departure lobby. At Narita, Haneda, Kansai, Chubu, Fukuoka, New Chitose and Naha, most visitors can use Visit Japan Web instead, on the airport Wi-Fi before security.</li><li>Green means you're done. Red means a customs officer looks at the goods.</li><li>Then check your bags. A checked suitcase can't be brought back for this.</li><li>Connecting from a domestic flight? Do it at the last airport in Japan.</li></ol>
+<h2>Take it with you</h2>
+<p>The <a href="https://kyshepard.gumroad.com/l/japan-tax-refund-checklist">free 2-page checklist</a> covers the shop, the hotel and the airport. The <a href="https://kyshepard.gumroad.com/l/japan-tax-refund-tracker">tracker spreadsheet</a> lists all your receipts and shows which refunds haven't arrived.</p>
+<p><small>By Ky Shepard. General information, not tax advice. Rules checked against the <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html">Japan Tourism Agency</a> pages on 16 December 2026. Customs makes the decision. What you type stays in your browser.</small></p>
+</main>
+<script>(function(){var L={"err": "Enter at least one price and both dates.", "order": "The departure date is before the purchase date.", "tax": "Tax on this receipt", "last": "Last day to clear customs", "min": "5,000 yen minimum", "ok": "Met", "low": "Not met by this receipt alone. Purchases at the same store on the same day count together, so ask the shop.", "late": "You leave after that day. Once 90 days have passed, the receipt can't be refunded.", "gone": "One missing or opened item takes the whole receipt out of the refund. Don't use the terminal for it. Tell the customs officer at the counter.", "good": "On these answers, the receipt fits the main rules. Get it checked at the customs terminal before you hand over your suitcase.", "check": "The date and the items are fine. Check the minimum with the shop.", "yen": " yen", "note": "We count the day you bought it as day 1, which is the stricter reading of \"within 90 days\". The shop's refund company may work differently on fees, so the amount you receive can be lower.", "loc": "en-US"},$=function(i){return document.getElementById(i)},D=864e5;
+function p(v){if(!v)return null;var a=v.split('-');return Date.UTC(+a[0],a[1]-1,+a[2])}
+function f(t){return new Date(t).toLocaleDateString(L.loc,{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})}
+function row(a,b){return '<tr><th scope="row">'+a+'</th><td>'+b+'</td></tr>'}
+$('go').onclick=function(){var o=$('out'),a=Math.max(0,+$('a').value||0),e=Math.max(0,+$('e').value||0),b=p($('b').value),d=p($('d').value);o.hidden=false;
+if(a+e<=0||b===null||d===null){o.innerHTML='<p class="bad">'+L.err+'</p>';return}
+if(d<b){o.innerHTML='<p class="bad">'+L.order+'</p>';return}
+var last=b+89*D,tax=Math.floor(a*10/100)+Math.floor(e*8/100),min=a+e>=5000,late=d>last,gone=$('k').value==='n',bad=late||gone;
+o.innerHTML='<table>'+row(L.tax,tax.toLocaleString('en-US')+L.yen)+row(L.last,f(last))+row(L.min,min?L.ok:L.low)+'</table><p class="'+(bad?'bad':'ok')+'">'+(late?L.late:gone?L.gone:min?L.good:L.check)+'</p><p><small>'+L.note+'</small></p>'}})();</script>
+</body></html>
