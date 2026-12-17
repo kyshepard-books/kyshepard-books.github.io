@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Window 4: A Japan Paperwork Game (Free, 3 Minutes)</title>
+<meta name="description" content="You're the new clerk at a city hall in Japan. Ten people, one rule sheet, one stamp. Find the paper that's wrong. Free, plays in your browser.">
+<link rel="canonical" href="https://kyshepard-books.github.io/japan-paperwork-game.html">
+<meta property="og:title" content="Window 4: A Japan Paperwork Game">
+<meta property="og:description" content="Ten people in line, one rule sheet, one stamp. Can you spot the paper that's wrong?">
+<style>
+:root{--desk:#cfdad6;--ink:#1d2b2f;--soft:#4c5d61;--paper:#fff;--line:#a9b8b5;--green:#1f5a4c;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:1.9rem;line-height:1.15;margin:.2em 0}
+h2{font-size:1.2rem;margin:0 0 .4em}
+p{margin:.6em 0}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600;border-bottom:2px solid var(--green);padding-bottom:8px}
+.rules{background:#f3f6dd;border:1px solid var(--line);padding:14px 16px;margin:14px 0}
+.rules ol{margin:0;padding-left:1.3em}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin:14px 0}
+.doc{font:inherit;text-align:left;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:12px 14px;cursor:pointer;display:block;width:100%}
+.doc b{display:block;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:6px}
+.doc span{display:block;font-size:.95rem;overflow-wrap:anywhere}
+.doc:hover:enabled{border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid #1b62b5;outline-offset:2px}
+.doc:disabled{cursor:default;opacity:1;color:inherit}
+.doc.bad{border:3px solid var(--red)}
+.btn{font:inherit;font-weight:700;padding:12px 20px;border:0;border-radius:4px;background:var(--green);color:#fff;cursor:pointer}
+.btn.red{background:var(--red)}
+.say{background:#fff;border-left:5px solid var(--green);padding:10px 14px;margin:14px 0}
+.say.no{border-color:var(--red)}
+.score{font-size:2.4rem;font-weight:800;line-height:1.1;margin:.3em 0}
+a{color:var(--green)}
+small{color:var(--soft)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<section id="start">
+<h1>Window 4</h1>
+<p>It's your first day as a clerk at a city hall in Japan. Ten people are waiting. Everyone has brought a stack of papers, and some of the stacks have a problem.</p>
+<div class="rules"><h2>The rule sheet on your desk</h2><ol>
+<li>Certificates must be dated within the last 3 months.</li>
+<li>The photo must have been taken within the last 6 months.</li>
+<li>The name must match the passport on every paper, letter for letter.</li>
+<li>Certificates must be originals. No copies.</li>
+<li>The form must be signed.</li>
+</ol></div>
+<p>If everything is fine, stamp it. If something is wrong, tap the paper that's wrong. No stack has more than one problem.</p>
+<button class="btn" id="go" type="button">Open the window</button>
+</section>
+
+<section id="play" hidden>
+<div class="bar"><span id="n"></span><span>Today: June 15, 2027</span><span id="s"></span></div>
+<p id="who" tabindex="-1"></p>
+<div class="docs" id="docs"></div>
+<button class="btn red" id="stamp" type="button">Stamp it: all correct</button>
+<div id="say" class="say" aria-live="polite" hidden></div>
+<button class="btn" id="next" type="button" hidden>Next, please</button>
+<details class="rules"><summary><b>Rule sheet</b></summary><ol>
+<li>Certificates: dated within the last 3 months (March 15, 2027 or later).</li>
+<li>Photo: taken within the last 6 months (December 15, 2026 or later).</li>
+<li>Name: matches the passport on every paper, letter for letter.</li>
+<li>Certificates: originals only.</li>
+<li>Form: signed.</li>
+</ol></details>
+</section>
+
+<section id="end" hidden>
+<h1 tabindex="-1" id="et">The window is closed</h1>
+<p class="score" id="es"></p>
+<p id="em"></p>
+<button class="btn" id="copy" type="button">Copy my result</button>
+<button class="btn red" id="again" type="button">Play again</button>
+<p id="copied" aria-live="polite"></p>
+<h2 style="margin-top:1.6em">What's real and what isn't</h2>
+<p>The city hall, the people and the rule sheet are invented, and real counters each have their own list. The 3-month rule is real for permanent residency, though: certificates issued in Japan have to be dated within three months when you apply. Collect them too early and you may be collecting them twice.</p>
+<ul>
+<li><a href="https://kyshepard-books.github.io/spouse-pr-documents-expiry-safe-order.html">Which papers to collect first, and which to leave until last</a></li>
+<li><a href="https://kyshepard.gumroad.com/l/spouse-pr-deadline-check">Free checklist: permanent residency through marriage, before the rules change on April 1, 2027</a></li>
+<li><a href="https://kyshepard-books.github.io/japan-spouse-pr-date-calculator.html">Work out your own dates</a></li>
+</ul>
+<p><small>Made by Ky Shepard, who writes guides to living in Japan. General information, not legal advice.</small></p>
+</section>
+</main>
+<script>
+// Each paper: [title, line, line...]. bad = index of the wrong paper, or -1 when the stack is fine.
+const C=[
+{w:"A student moving to a new apartment. She's early, and she brought snacks for the line.",d:[["Passport","Name: MAYA OKAFOR"],["Application form","Name: MAYA OKAFOR","Signature: M. Okafor"],["Photo","Taken: May 2, 2027"],["Residence certificate (original)","Name: MAYA OKAFOR","Issued: February 3, 2027"]],bad:3,why:"The residence certificate is from February 3. That's more than 3 months ago."},
+{w:"A man with a very neat folder. He has used tabs.",d:[["Passport","Name: TOMAS LINDQVIST"],["Application form","Name: TOMAS LINDQVIST","Signature: T. Lindqvist"],["Photo","Taken: June 1, 2027"],["Tax certificate (original)","Name: TOMAS LINDQVIST","Issued: June 8, 2027"]],bad:-1,why:"Nothing wrong here. The tabs did their job."},
+{w:"He says everyone calls him Dan.",d:[["Passport","Name: DANIEL ROURKE"],["Application form","Name: DAN ROURKE","Signature: D. Rourke"],["Photo","Taken: April 20, 2027"],["Residence certificate (original)","Name: DANIEL ROURKE","Issued: May 11, 2027"]],bad:1,why:"Everyone may call him Dan, but the passport doesn't. The form has to say DANIEL."},
+{w:"She has changed her hair since the photo. She'd like you to know it looks better now.",d:[["Passport","Name: ELENA PETROVA"],["Application form","Name: ELENA PETROVA","Signature: E. Petrova"],["Photo","Taken: August 30, 2026"],["Tax certificate (original)","Name: ELENA PETROVA","Issued: May 28, 2027"]],bad:2,why:"The photo is from last August. It needs to be 6 months old at most."},
+{w:"He checked the calendar on the train and has been nervous ever since.",d:[["Passport","Name: ARJUN MEHTA"],["Application form","Name: ARJUN MEHTA","Signature: A. Mehta"],["Photo","Taken: January 9, 2027"],["Residence certificate (original)","Name: ARJUN MEHTA","Issued: March 15, 2027"]],bad:-1,why:"March 15 is the very last date that works today. He can breathe out."},
+{w:"She kept the real one at home so it wouldn't get lost.",d:[["Passport","Name: CHLOE MARTIN"],["Application form","Name: CHLOE MARTIN","Signature: C. Martin"],["Photo","Taken: May 19, 2027"],["Tax certificate (photocopy)","Name: CHLOE MARTIN","Issued: June 2, 2027"]],bad:3,why:"It's a photocopy. The original is safe at home, which doesn't help anyone today."},
+{w:"He's in a hurry. His parking runs out in nine minutes.",d:[["Passport","Name: KOFI MENSAH"],["Application form","Name: KOFI MENSAH","Signature: "],["Photo","Taken: March 30, 2027"],["Residence certificate (original)","Name: KOFI MENSAH","Issued: April 22, 2027"]],bad:1,why:"The signature line is empty. Lend him your pen."},
+{w:"She was going to come yesterday, but it rained.",d:[["Passport","Name: LINH TRAN"],["Application form","Name: LINH TRAN","Signature: L. Tran"],["Photo","Taken: February 12, 2027"],["Residence certificate (original)","Name: LINH TRAN","Issued: March 14, 2027"]],bad:3,why:"One day too old. Yesterday it would have been fine."},
+{w:"He apologizes for the number of papers. There are only four.",d:[["Passport","Name: LUCAS FERREIRA"],["Application form","Name: LUCAS FERREIRA","Signature: L. Ferreira"],["Photo","Taken: December 20, 2026"],["Tax certificate (original)","Name: LUCAS FERREIRA","Issued: April 1, 2027"]],bad:-1,why:"December 20 is inside the 6 months. Everything's in order."},
+{w:"The last person in line. You can see the clock from here.",d:[["Passport","Name: ANA BEATRIZ LIMA"],["Application form","Name: ANA BEATRIZ LIMA","Signature: A. B. Lima"],["Photo","Taken: May 25, 2027"],["Tax certificate (original)","Name: ANA LIMA","Issued: June 10, 2027"]],bad:3,why:"The tax certificate leaves out BEATRIZ. Middle names cause this one a lot."}
+];
+const $=i=>document.getElementById(i);let i,ok,t0,res="";
+function show(id){["start","play","end"].forEach(x=>$(x).hidden=x!==id)}
+function begin(){i=0;ok=0;t0=Date.now();show("play");draw()}
+function draw(){const c=C[i];$("n").textContent="Person "+(i+1)+" of "+C.length;$("s").textContent="Correct: "+ok;
+$("who").textContent=c.w;$("docs").textContent="";
+c.d.forEach((d,k)=>{const b=document.createElement("button");b.type="button";b.className="doc";
+const h=document.createElement("b");h.textContent=d[0];b.append(h);
+d.slice(1).forEach(x=>{const s=document.createElement("span");s.textContent=x;b.append(s)});
+b.onclick=()=>pick(k);$("docs").append(b)});
+$("stamp").hidden=false;$("say").hidden=true;$("next").hidden=true;$("who").focus()}
+function pick(k){const c=C[i],r=k===c.bad;if(r)ok++;
+document.querySelectorAll(".doc").forEach((b,j)=>{b.disabled=true;if(j===c.bad)b.classList.add("bad")});
+$("stamp").hidden=true;$("say").hidden=false;$("say").className="say"+(r?"":" no");
+$("say").textContent=(r?"Correct. ":"Not quite. ")+c.why;$("s").textContent="Correct: "+ok;
+$("next").textContent=i===C.length-1?"Close the window":"Next, please";$("next").hidden=false;$("next").focus()}
+function finish(){const s=Math.round((Date.now()-t0)/1000),t=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+show("end");$("es").textContent=ok+" out of "+C.length+" in "+t;
+$("em").textContent=ok===10?"Nobody has to come back tomorrow. Your supervisor nods, once.":ok>=7?"A good first day. A few people will be back tomorrow, and they know it wasn't personal.":"Tomorrow's line will be longer, and some of the faces will be familiar.";
+res="Window 4, a Japan paperwork game: "+ok+"/10 in "+t+"\nhttps://kyshepard-books.github.io/japan-paperwork-game.html";$("copied").textContent="";$("et").focus()}
+$("go").onclick=begin;$("again").onclick=begin;$("stamp").onclick=()=>pick(-1);
+$("next").onclick=()=>{i++;i<C.length?draw():finish()};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(res);$("copied").textContent="Copied."}catch(e){$("copied").textContent=res}};
+</script>
+</body></html>

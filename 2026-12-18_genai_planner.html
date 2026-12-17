@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生成AIパスポート 勉強の計画表メーカー（2027年・無料・登録なし）</title>
+<meta name="description" content="受ける日と1週間に使える時間を入れると、試験日までの週ごとの計画表ができます。申込の締切までの日数も分かります。登録はいりません。">
+<link rel="canonical" href="https://kyshepard-books.github.io/genai-passport-2027-planner.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;color:#1b2735;font:17px/1.75 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;line-height:1.4;margin:.2em 0 .5em}
+h2{font-size:1.2rem;line-height:1.5;margin:2em 0 .5em}
+form{background:#fff;border:1px solid #c5d0dd;border-radius:6px;padding:16px;margin:16px 0}
+.r{margin:0 0 16px}.r label{display:block;font-weight:700}
+input,select{font:inherit;width:100%;max-width:340px;padding:9px 10px;border:1px solid #7d8da1;border-radius:4px;background:#fff;color:inherit}
+button{font:inherit;font-weight:700;padding:12px 22px;border:0;border-radius:6px;background:#1d4f91;color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d9822b;outline-offset:2px}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid #c5d0dd;padding:8px 10px;text-align:left;vertical-align:top}
+#err{color:#a33a1c;font-weight:700}
+#out{background:#fff;border:2px solid #1d4f91;border-radius:6px;padding:16px;margin:20px 0}
+#out h2{margin-top:0}#out:focus{outline:none}
+a{color:#1d4f91}small{color:#4b5a6b}
+@media print{body{background:#fff}form,#more,button{display:none}#out{border:0;padding:0}}
+</style>
+</head>
+<body><main>
+<h1>生成AIパスポート 勉強の計画表メーカー</h1>
+<p>受けたい日と、1週間に使える時間を入れてください。試験日までの週ごとの計画表ができます。</p>
+<form id="f">
+<div class="r"><label for="s">勉強を始める日</label><input id="s" type="date" required></div>
+<div class="r"><label for="e">受けたい日</label><input id="e" type="date" required min="2027-02-01" max="2027-10-31" value="2027-02-14"><br><small>2027年の試験は2月・4月・6月・8月・10月です。</small></div>
+<div class="r"><label for="h">1週間に使える時間</label><select id="h"><option>2</option><option>3</option><option selected>5</option><option>7</option><option>10</option></select><br><small>単位は時間です。</small></div>
+<div class="r"><label for="k">今の状況</label><select id="k"><option value="new">初めて勉強する</option><option value="old">前のシラバスで勉強したことがある</option></select></div>
+<button type="submit">計画表を作る</button>
+<p id="err" role="alert"></p>
+</form>
+<div id="out" tabindex="-1" hidden></div>
+<div id="more">
+<h2>計画の考え方</h2>
+<p>前半は言葉を確かめ、中ほどで章ごとに問題を解き、最後に60問を60分で通して解きます。時間の分け方は、このページを作った人の考えによる目安です。決まった正解はありません。</p>
+<h2>2027年の試験の日程</h2>
+<table>
+<tr><th>試験</th><th>申込</th><th>受ける期間</th></tr>
+<tr><td>2月</td><td>2026年10月1日〜2027年1月31日</td><td>2月1日〜28日</td></tr>
+<tr><td>4月</td><td>2月1日〜3月31日</td><td>4月1日〜30日</td></tr>
+<tr><td>6月</td><td>4月1日〜5月31日</td><td>6月1日〜30日</td></tr>
+<tr><td>8月</td><td>6月1日〜7月31日</td><td>8月1日〜31日</td></tr>
+<tr><td>10月</td><td>8月1日〜9月30日</td><td>10月1日〜31日</td></tr>
+</table>
+<p>受験料は一般11,000円、学生5,500円（税込）。オンラインで受ける60問・60分の試験です。2027年2月の試験から、新しいシラバスが使われます。</p>
+<p><small>2026年12月17日に、主催する生成AI活用普及協会（GUGA）の案内で確かめた内容です。日程は変わることがあるので、申し込む前に<a href="https://guga.or.jp/outline/">公式の案内</a>を見てください。このページは主催者とは関係のない個人のページです。</small></p>
+<h2>通しで解く週になったら</h2>
+<p>60問を60分で解く練習には、Kindleの<a href="https://www.amazon.co.jp/dp/B0H7W66T4B">「生成AIパスポート 本番形式 模擬試験180問」</a>を出しています。Kindle Unlimitedの対象です。</p>
+<p><small>Ky Shepard</small></p>
+</div>
+</main>
+<script>
+const $=i=>document.getElementById(i),D=864e5;
+const P=v=>{const a=v.split("-").map(Number);return Date.UTC(a[0],a[1]-1,a[2])};
+const W="日月火水木金土";
+const F=t=>{const d=new Date(t);return (d.getUTCMonth()+1)+"/"+d.getUTCDate()+"（"+W[d.getUTCDay()]+"）"};
+const n=new Date(),p=x=>String(x).padStart(2,"0"),today=n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate());
+$("s").value=today;
+const T={
+new:[["言葉を確かめる","公式のシラバスを最初から読み、説明できない言葉に印をつける。1つの章に時間をかけすぎない"],
+["章ごとに解く","印の多かった章から問題を解く。間違えたら、理由を1行で書く"],
+["通して解く","60問を60分で通して解く。残りの時間は、間違えた問題だけをもう一度"]],
+old:[["新しい章を確かめる","第3章「AIエージェント」と第4章「リスク予防・AI倫理・ガバナンス」を先に読む。残りの3つの章は、知らない言葉だけ拾う"],
+["章ごとに解く","第3章と第4章の問題から解く。前に覚えた内容と違う所を1行で書く"],
+["通して解く","60問を60分で通して解く。残りの時間は、間違えた問題だけをもう一度"]]};
+function stage(i,w){const f=(i+.5)/w;return f<.35?0:f<.7?1:2}
+$("f").addEventListener("submit",ev=>{ev.preventDefault();$("err").textContent="";$("out").hidden=true;
+ const sv=$("s").value,evv=$("e").value;
+ if(!sv||!evv){$("err").textContent="日付を2つとも入れてください。";return}
+ const s=P(sv),e=P(evv),m=new Date(e).getUTCMonth()+1,y=new Date(e).getUTCFullYear();
+ if(y!==2027||![2,4,6,8,10].includes(m)){$("err").textContent="受けたい日は、2027年の2月・4月・6月・8月・10月から選んでください。";return}
+ if(e<=s){$("err").textContent="受けたい日は、始める日より後にしてください。";return}
+ const close=Date.UTC(2027,m-1,1)-D,left=Math.round((close-P(today))/D),days=Math.round((e-s)/D),w=Math.ceil(days/7),h=+$("h").value,k=T[$("k").value];
+ let r="";
+ for(let i=0;i<w;i++){const a=s+i*7*D,b=Math.min(a+6*D,e-D);let t,d;
+  if(w===1){t="1週間でまとめる";d=k[0][1]+"。そのあと、60問を60分で1回通して解く"}
+  else if(w===2&&i===0){t=k[0][0]+"・章ごとに解く";d=k[0][1]+"。後半は問題を解く"}
+  else{const q=stage(i,w);t=k[q][0];d=k[q][1]}
+  r+="<tr><td>"+F(a)+(b>a?"〜"+F(b):"")+"</td><td><b>"+t+"</b><br>"+d+"</td></tr>"}
+ const dl=left>0?"申込の締切は"+F(close)+"。あと"+left+"日です。":left===0?"申込の締切は今日です。":"この回の申込は終わっています。次の回の日付で作り直してください。";
+ $("out").innerHTML="<h2>"+F(e)+"に受ける計画</h2><p><b>"+dl+"</b><br>勉強できるのは"+days+"日間。週"+h+"時間なら、合わせて約"+Math.round(days/7*h)+"時間です。</p><table><tr><th>週</th><th>すること</th></tr>"+r+"<tr><td>"+F(e)+"</td><td><b>試験の日</b></td></tr></table>"+(w<3?"<p>日数が少なめです。同じ月の中で、受ける日を後ろにできないかも考えてみてください。</p>":"")+"<p><button type='button' onclick='print()'>印刷する</button></p>";
+ $("out").hidden=false;$("out").focus()});
+</script>
+</body></html>
