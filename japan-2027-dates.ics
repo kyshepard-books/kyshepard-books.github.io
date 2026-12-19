@@ -1,0 +1,182 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ky Shepard//japan2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Japan 2027: dates for foreign residents
+X-WR-CALDESC:Tax\, immigration and office-closure dates in Japan for 2027
+ . By Ky Shepard.
+X-WR-TIMEZONE:Asia/Tokyo
+BEGIN:VEVENT
+UID:japan2027-00-2026-12-28@kyshepard-books.github.io
+DTSTAMP:20261218T030000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Japan: last day for immigration\, city hall and tax counters in 2
+ 026
+DESCRIPTION:National offices close December 29 to January 3. Most city ha
+ lls follow the same dates\, but check yours. Convenience-store certifica
+ tes (juminhyo and others) also stop on those days.\nhttps://kyshepard-bo
+ oks.github.io/japan-new-year-closures-2026-2027.html\nGeneral informatio
+ n\, not legal or tax advice. Check the official page before you act. - K
+ y Shepard
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:japan2027-01-2026-12-31@kyshepard-books.github.io
+DTSTAMP:20261218T030000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Japan: last day to claim back 2021 income tax
+DESCRIPTION:This is for people who overpaid through their salary and were
+ n't required to file a return for 2021. Tax offices are closed on this d
+ ate\, so plan for December 28.\nhttps://kyshepard-books.github.io/japan-
+ tax-refund-5-years.html\nGeneral information\, not legal or tax advice.
+ Check the official page before you act. - Ky Shepard
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:japan2027-02-2027-01-01@kyshepard-books.github.io
+DTSTAMP:20261218T030000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Japan: your 2027 resident tax is tied to where you live today
+DESCRIPTION:The city where you live on January 1 is generally the one tha
+ t bills you for the year's resident tax\, even if you move in February.\
+ nhttps://kyshepard-books.github.io/japan-pr-late-tax-pension-health-insu
+ rance-audit.html\nGeneral information\, not legal or tax advice. Check t
+ he official page before you act. - Ky Shepard
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:japan2027-03-2027-01-04@kyshepard-books.github.io
+DTSTAMP:20261218T030000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Japan: government counters reopen
+DESCRIPTION:Expect queues. If your residence card ran out while the offic
+ e was closed\, go today.\nhttps://kyshepard-books.github.io/japan-new-ye
+ ar-closures-2026-2027.html\nGeneral information\, not legal or tax advic
+ e. Check the official page before you act. - Ky Shepard
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:japan2027-04-2027-02-16@kyshepard-books.github.io
+DTSTAMP:20261218T030000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Japan: income tax return season opens (2026 income)
+DESCRIPTION:The filing period runs to March 15. If you only want a refund
+ \, you don't have to wait for this date.\nhttps://kyshepard-books.github
+ .io/japan-tax-refund-5-years.html\nGeneral information\, not legal or ta
+ x advice. Check the official page before you act. - Ky Shepard
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:japan2027-05-2027-03-08@kyshepard-books.github.io
+DTSTAMP:20261218T030000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Japan: one week left to file your tax return
+DESCRIPTION:Deadline: Monday\, March 15. You'll want the withholding slip
+ (gensen choshu-hyo) from every employer you had in 2026.\nGeneral infor
+ mation\, not legal or tax advice. Check the official page before you act
+ . - Ky Shepard
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:japan2027-06-2027-03-15@kyshepard-books.github.io
+DTSTAMP:20261218T030000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Japan: last day to file an income tax return (2026 income)
+DESCRIPTION:This is also the date for paying\, unless you use automatic b
+ ank transfer.\nGeneral information\, not legal or tax advice. Check the
+ official page before you act. - Ky Shepard
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:japan2027-07-2027-03-31@kyshepard-books.github.io
+DTSTAMP:20261218T030000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Japan PR through marriage: last day under the current rule
+DESCRIPTION:Applications filed from April 1\, 2027 need 5 years of marria
+ ge and 3 years in Japan\, up from 3 years and 1 year. Work out your own
+ date:\nhttps://kyshepard-books.github.io/japan-spouse-pr-date-calculator
+ .html\nGeneral information\, not legal or tax advice. Check the official
+ page before you act. - Ky Shepard
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:japan2027-08-2027-03-31@kyshepard-books.github.io
+DTSTAMP:20261218T030000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Japan: last day to register older inherited property
+DESCRIPTION:For property inherited before April 1\, 2024\, heirs have unt
+ il today to register it.\nOfficial page: https://www.moj.go.jp/MINJI/min
+ ji05_00599.html\nGeneral information\, not legal or tax advice. Check th
+ e official page before you act. - Ky Shepard
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:japan2027-09-2027-05-01@kyshepard-books.github.io
+DTSTAMP:20261218T030000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270506
+SUMMARY:Japan: government counters closed (Golden Week)
+DESCRIPTION:Saturday\, May 1 to Wednesday\, May 5. Friday\, April 30 is a
+ n ordinary working day between the holidays.\nGeneral information\, not
+ legal or tax advice. Check the official page before you act. - Ky Shepar
+ d
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:japan2027-10-2027-06-01@kyshepard-books.github.io
+DTSTAMP:20261218T030000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Japan: new resident tax year starts this month
+DESCRIPTION:If your employer deducts it\, the amount on your payslip chan
+ ges from June. If you pay it yourself\, look for the bill from your city
+ .\nGeneral information\, not legal or tax advice. Check the official pag
+ e before you act. - Ky Shepard
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:japan2027-11-2027-11-01@kyshepard-books.github.io
+DTSTAMP:20261218T030000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Japan: year-end tax adjustment forms are coming
+DESCRIPTION:Employers usually hand these out in November. Dig out your in
+ surance certificates. If you're about to change jobs\, ask who will do y
+ our adjustment.\nGeneral information\, not legal or tax advice. Check th
+ e official page before you act. - Ky Shepard
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:japan2027-12-2027-12-28@kyshepard-books.github.io
+DTSTAMP:20261218T030000Z
+DTSTART;VALUE=DATE:20271228
+DTEND;VALUE=DATE:20271229
+SUMMARY:Japan: last day for government counters in 2027
+DESCRIPTION:National offices close December 29 to January 3.\nGeneral inf
+ ormation\, not legal or tax advice. Check the official page before you a
+ ct. - Ky Shepard
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:japan2027-13-2027-12-31@kyshepard-books.github.io
+DTSTAMP:20261218T030000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Japan: last day to claim back 2022 income tax
+DESCRIPTION:Same five-year rule as last December\, one year on. Offices a
+ re closed today\, so plan for December 28.\nhttps://kyshepard-books.gith
+ ub.io/japan-tax-refund-5-years.html\nGeneral information\, not legal or
+ tax advice. Check the official page before you act. - Ky Shepard
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
