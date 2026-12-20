@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herança de Imóvel no Japão: Descubra Seu Prazo de 2027</title>
+<meta name="description" content="Informe o dia em que você soube da herança e veja o prazo para registrar o imóvel no Japão, quantos dias faltam e o que fazer se não der tempo.">
+<link rel="alternate" hreflang="en" href="https://kyshepard-books.github.io/japan-inherited-property-deadline.html">
+<link rel="alternate" hreflang="pt-BR" href="https://kyshepard-books.github.io/heranca-imovel-japao-prazo.html">
+<style>
+body{margin:0;background:#faf8f4;color:#22303c;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.75rem;line-height:1.25;margin:.4em 0}
+h2{font-size:1.25rem;margin:2em 0 .5em}
+.box{background:#fff;border:1px solid #d9d4c8;border-radius:8px;padding:16px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input,select{font:inherit;width:100%;box-sizing:border-box;padding:10px;border:1px solid #8b949b;border-radius:6px;background:#fff;color:inherit}
+small{color:#55626d;display:block}
+button{font:inherit;font-weight:600;margin-top:18px;padding:12px 18px;border:0;border-radius:6px;background:#7a3b2e;color:#fff;cursor:pointer}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid #e4dfd3}
+th{width:52%;font-weight:600}
+.ok{color:#7a3b2e;font-weight:700}.bad{color:#a5371f;font-weight:700}
+a{color:#7a3b2e}
+</style>
+</head>
+<body><main>
+<p><a hreflang="en" href="japan-inherited-property-deadline.html">In English</a></p>
+<h1>Herança de imóvel no Japão: qual é o seu prazo?</h1>
+<p>Desde abril de 2024, quem herda terra ou imóvel no Japão precisa registrar. Para heranças antigas, a data é 31 de março de 2027. Informe o que você sabe e a página calcula a sua data.</p>
+<div class="box">
+<label for="m">Quando você soube que tinha herdado o imóvel?</label>
+<select id="m"><option value="old">Antes de 1º de abril de 2024</option><option value="new">Em 1º de abril de 2024 ou depois</option></select>
+<div id="w" hidden><label for="d">O dia em que você soube</label><input type="date" id="d" min="2024-04-01"></div>
+<label for="v">Dia do acordo de partilha entre os herdeiros (opcional)</label><input type="date" id="v">
+<button id="go" type="button">Ver meu prazo</button>
+</div>
+<div class="box" id="out" aria-live="polite" hidden></div>
+<h2>Se não der tempo</h2>
+<p>Um herdeiro pode fazer sozinho a <b>declaração de herdeiro</b>. Não precisa de carimbo nem de imposto de registro, e dá para fazer pelo navegador. Ela cumpre o prazo de 3 anos para quem apresenta.</p><p>É uma medida provisória. Com ela você não vende nem hipoteca o imóvel, e se a família fizer a partilha depois, o registro completo vence em 3 anos a contar do acordo.</p><p>Perder a data sem motivo justo pode render multa de até 100 mil ienes. O Ministério cita exemplos de motivo justo, como um número muito grande de herdeiros ou disputa sobre o testamento.</p>
+<h2>O que juntar primeiro</h2>
+<ul><li>O carnê do imposto predial ou documentos antigos, para identificar cada terreno e construção</li><li>A certidão de registro de cada um. Terreno e casa são registros separados</li><li>Os registros de família que mostram quem são os herdeiros</li><li>A lista de todos os herdeiros, com onde moram e a nacionalidade de cada um</li></ul>
+<p><small>Por Ky Shepard. Informação geral, não é orientação jurídica nem tributária. Regras conferidas na <a href="https://www.moj.go.jp/EN/MINJI/m_minji07_00004.html">página do Ministério da Justiça do Japão</a> em 15 de dezembro de 2026. Confirme o seu caso no cartório de registro (Legal Affairs Bureau) ou com um escrivão judicial. As datas digitadas ficam no seu navegador.</small></p>
+</main>
+<script>(function(){var L={"loc": "pt-BR", "err": "Informe o dia em que você soube.", "r1": "Registrar a herança até", "r2": "Dias restantes", "r3": "Registrar a partilha até", "late": "Essa data já passou. Procure o cartório de registro ou um escrivão judicial agora e explique o motivo.", "soon": "Juntar documentos de mais de um país costuma levar meses. Pergunte já pela declaração de herdeiro e continue com o registro completo.", "fine": "Há tempo para o registro completo. Comece pelos registros de família, que costumam demorar mais."},$=function(i){return document.getElementById(i)};
+function p(v){if(!v)return null;var a=v.split('-');return Date.UTC(+a[0],a[1]-1,+a[2])}
+function f(t){return new Date(t).toLocaleDateString(L.loc,{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})}
+function add(t){var d=new Date(t),m=d.getUTCMonth();d.setUTCFullYear(d.getUTCFullYear()+3);if(d.getUTCMonth()!==m)d.setUTCDate(0);return d.getTime()}
+var CUT=Date.UTC(2024,3,1),OLD=Date.UTC(2027,2,31);function due(t){return t<CUT?OLD:add(t)}
+$('m').onchange=function(){$('w').hidden=this.value==='old'};
+$('go').onclick=function(){var o=$('out'),e,d=p($('d').value),v=p($('v').value);o.hidden=false;
+if($('m').value==='old')e=OLD;else{if(d===null){o.innerHTML='<p class="bad">'+L.err+'</p>';return}e=due(d)}
+var n=new Date(),left=Math.round((e-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+var h='<tr><th scope="row">'+L.r1+'</th><td class="ok">'+f(e)+'</td></tr>';if(left>=0)h+='<tr><th scope="row">'+L.r2+'</th><td>'+left+'</td></tr>';
+if(v!==null)h+='<tr><th scope="row">'+L.r3+'</th><td>'+f(due(v))+'</td></tr>';
+o.innerHTML='<table>'+h+'</table><p class="'+(left<0?'bad':'')+'">'+(left<0?L.late:left<=120?L.soon:L.fine)+'</p>'}})();</script>
+</body></html>
