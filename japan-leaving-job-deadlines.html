@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leaving a Job in Japan: Your Deadlines, Worked Out From Your Last Day</title>
+<meta name="description" content="Enter your last day of work in Japan and see the dates for the immigration notice, health insurance, pension, resident tax and unemployment benefits.">
+<link rel="canonical" href="https://kyshepard-books.github.io/japan-leaving-job-deadlines.html">
+<style>body{margin:0;background:#fbfaf6;color:#22302c;font:17px/1.65 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.75rem;line-height:1.35}h2{font-size:1.25rem;margin:2em 0 .5em}
+.box{background:#fff;border:1px solid #d8d6cb;border-radius:6px;padding:16px;margin:16px 0}label{font-weight:600}
+select,input{font:inherit;display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #868b80;border-radius:5px;background:#fff;color:inherit;margin:4px 0 14px}
+button{font:inherit;font-weight:600;padding:12px 18px;border:0;border-radius:5px;background:#24564a;color:#fff;cursor:pointer}
+dt{font-weight:600;margin-top:14px}dd{margin:0}a{color:#24564a}li{margin:.4em 0}small{color:#56625c}#out h2{margin-top:0}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b4690e;outline-offset:2px}</style>
+</head>
+<body><main>
+<h1>Leaving a job in Japan: your deadlines, worked out from your last day</h1>
+<p>Your company handles its side of the paperwork when you leave. The rest is yours, and some of it is due in two weeks. Put in your last day of employment, which can be later than your last day in the office if you're using up paid leave.</p>
+<div class="box">
+<label for="d">Last day of employment</label><input type="date" id="d">
+<label for="n">What comes next?</label><select id="n"><option value="gap">A gap, or I don't know yet</option><option value="next">A new company job starting the very next day</option></select>
+<label for="v">Your status of residence</label><select id="v"><option value="work">A work status tied to an employer (Engineer/Specialist and similar)</option><option value="other">Permanent resident, spouse or long-term resident</option></select>
+<button id="go" type="button">Show my dates</button>
+</div>
+<div class="box" id="out" tabindex="-1" aria-live="polite" hidden></div>
+<h2>Ask for these before you go</h2>
+<ul><li><span lang="ja">離職票</span> (rishokuhyo), the separation slip Hello Work needs if you'll claim unemployment benefits</li>
+<li><span lang="ja">源泉徴収票</span> (gensen choshu hyo), your tax slip for the year</li>
+<li><span lang="ja">健康保険資格喪失証明書</span>, proof that your company health insurance ended, for city hall</li>
+<li>Your pension number and employment insurance number, if the company has been holding the papers</li></ul>
+<h2>If you plan to apply for permanent residency</h2>
+<p>A gap between jobs is where pension and health insurance payments most often go missing. Switch on time, pay each bill by its due date, and keep the receipts. You can <a href="https://kyshepard-books.github.io/japan-pr-late-tax-pension-health-insurance-audit.html">check your own payment record here</a>.</p>
+<p>Need the Japanese for all of this? <a href="https://kyshepard.gumroad.com/l/leaving-job-japan">Leaving a Job in Japan: Dates, Documents and 6 Messages to Copy</a> ($7) has the order to do things in, the papers to ask for, and six messages you can copy.</p>
+<h2>More free Japan tools</h2>
+<ul><li><a href="https://kyshepard-books.github.io/japan-tax-refund-5-years.html">Tax refunds: which years can you still claim?</a></li></ul>
+<p><small>Sources, read in December 2026: <a href="https://www.moj.go.jp/isa/content/001342898.pdf">Immigration Services Agency</a> (14-day notice), <a href="https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-04.html">Japan Pension Service</a>, <a href="https://www.kyoukaikenpo.or.jp/benefit/voluntary_continuation/index.html">Kyokai Kenpo</a> (keeping your company insurance), <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000160564_00045.html">Ministry of Health, Labour and Welfare</a> (benefits). General information, not legal or tax advice. The date you type stays in your browser.</small></p>
+<p><small>By Ky Shepard</small></p>
+<script>
+document.getElementById("go").onclick=()=>{
+const g=i=>document.getElementById(i).value,o=document.getElementById("out");o.textContent="";
+const add=(t,s,p)=>{const e=document.createElement(t);e.textContent=s;(p||o).append(e);return e};
+const show=()=>{o.hidden=false;o.focus();o.scrollIntoView({block:"nearest"})};
+if(!g("d")){add("p","Choose your last day first.");return show()}
+const [y,m,d]=g("d").split("-").map(Number),gap=g("n")==="gap",work=g("v")==="work";
+const f=t=>t.toLocaleDateString("en-US",{weekday:"short",month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
+const plus=n=>new Date(Date.UTC(y,m-1,d+n));
+const mon=n=>{const last=new Date(Date.UTC(y,m+n,0)).getUTCDate();return new Date(Date.UTC(y,m-1+n,Math.min(d,last)))};
+add("h2","Your dates");const l=add("dl","");
+const row=(a,b)=>{add("dt",a,l);add("dd",b,l)};
+if(work)row("By "+f(plus(14)),"Tell immigration you left. It's free, and you can do it online, by post or at the counter. You send a second notice within 14 days of joining the next company.");
+if(gap){row("By "+f(plus(14)),"At city hall: join National Health Insurance, and switch to National Pension if you're under 60. If your spouse was on your pension as a dependent, they need to switch too.");
+row("By "+f(plus(20)),"The other choice for health insurance: keep the company plan for up to two years. Your form has to arrive by this date, and you pay the company's half as well. Compare the cost with city hall's quote first.")}
+else row("On your first day","Your new company enrolls you in health insurance and pension. Give them your pension number and, later, your old tax slip.");
+row("By about "+f(mon(1)),"Your tax slip should have reached you. If it hasn't, ask.");
+if(work&&gap)row(f(mon(3)),"Three months without doing the work your status is for. From here immigration can look at revoking it unless there's a good reason. An active job search can count, so keep your applications and replies.");
+if(gap)row("Until "+f(plus(365)),"Unemployment benefits are normally paid only within a year of leaving, so go to Hello Work early. If you resign, you usually need 12 months of employment insurance in the last two years, and payment normally starts after a one-month restriction.");
+add("h2","Your resident tax");
+add("p",m<=5?"Because you're leaving between January and May, the rest of the tax through May normally comes out of your final pay in one go. Expect a smaller last payslip.":"Because you're leaving between June and December, the bills after your last month normally come to your home. You can also ask the company to take the rest from your final pay, or to pass it to your new employer.");
+add("p","If a date falls on a weekend or holiday, go the working day before.");
+show()};
+</script>
+</main></body></html>
