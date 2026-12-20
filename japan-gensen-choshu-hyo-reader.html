@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Read Your Gensen Choshu Hyo (2026 Slip) and Check if You Need to File</title>
+<meta name="description" content="Your 2026 withholding slip from a Japanese employer, box by box. Answer a few questions to see whether a tax return is worth filing in 2027.">
+<link rel="canonical" href="https://kyshepard-books.github.io/japan-gensen-choshu-hyo-reader.html">
+<style>body{margin:0;background:#fbfaf6;color:#22302c;font:17px/1.65 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.75rem;line-height:1.35}h2{font-size:1.25rem;margin:2em 0 .5em}
+.box{background:#fff;border:1px solid #d8d6cb;border-radius:6px;padding:16px;margin:16px 0}label,legend{font-weight:600}fieldset{border:0;padding:0;margin:16px 0 0}
+fieldset label{display:flex;gap:10px;font-weight:400;margin:8px 0;align-items:flex-start}fieldset input{width:20px;height:20px;margin-top:4px;flex:none}
+select{font:inherit;display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #868b80;border-radius:5px;background:#fff;color:inherit;margin:4px 0 14px}
+button{font:inherit;font-weight:600;margin-top:18px;padding:12px 18px;border:0;border-radius:5px;background:#24564a;color:#fff;cursor:pointer}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid #e4e1d6}
+a{color:#24564a}li{margin:.4em 0}small{color:#56625c}#out h2{margin-top:0}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b4690e;outline-offset:2px}</style>
+</head>
+<body><main>
+<h1>How to read your gensen choshu hyo, and whether you need to do anything with it</h1>
+<p>It's the small slip your employer in Japan gives you around the new year (<span lang="ja">源泉徴収票</span>). It shows what you were paid in 2026 and how much income tax was taken. Most people file it in a drawer, and for most people that's fine. Here's how to tell if you're one of the others.</p>
+<h2>Four boxes across the top</h2>
+<p>The row starts with a small box for the type of pay (<span lang="ja">種別</span>, usually <span lang="ja">給料・賞与</span>). These four come after it, left to right.</p>
+<table><thead><tr><th>On the slip</th><th>What it means</th></tr></thead><tbody>
+<tr><td lang="ja">支払金額</td><td>Your gross pay for the year, before tax and insurance came out.</td></tr>
+<tr><td lang="ja">給与所得控除後の金額</td><td>The same pay after the standard deduction every employee gets.</td></tr>
+<tr><td lang="ja">所得控除の額の合計額</td><td>Your deductions added up: social insurance, family, life insurance and the basic deduction.</td></tr>
+<tr><td lang="ja">源泉徴収税額</td><td>The income tax you paid for the year.</td></tr>
+</tbody></table>
+<p>Look first at the two boxes just to the right of <span lang="ja">支払金額</span>. They're filled in when your employer did your year-end adjustment (<span lang="ja">年末調整</span>). If they're blank, that employer didn't settle your tax for the year.</p>
+<h2>Check your slip</h2>
+<div class="box">
+<label for="a">Are the two boxes to the right of 支払金額 filled in?</label><select id="a"><option value="y">Yes, both have numbers</option><option value="n">No, they're blank</option></select>
+<label for="t">What's in the last box of that row, 源泉徴収税額?</label><select id="t"><option value="y">More than 0</option><option value="n">0</option></select>
+<label for="j">How many employers paid you in 2026?</label><select id="j"><option value="1">One</option><option value="c">I changed jobs, and my new employer included the old pay</option><option value="2">Two or more, with separate slips</option></select>
+<fieldset><legend>Tick anything that fits 2026</legend>
+<label><input type="checkbox" id="k1"><span>I was paid more than ¥20 million</span></label>
+<label><input type="checkbox" id="k2"><span>I made more than ¥200,000 in profit outside my salary</span></label>
+<label><input type="checkbox" id="k3"><span>My family had large medical bills</span></label>
+<label><input type="checkbox" id="k4"><span>I donated through furusato nozei and didn't use the one-stop form</span></label>
+<label><input type="checkbox" id="k5"><span>I bought a home with a mortgage, and 2026 was the first year</span></label></fieldset>
+<button id="go" type="button">Check my slip</button>
+</div>
+<div class="box" id="out" tabindex="-1" aria-live="polite" hidden></div>
+<h2>Smaller boxes worth a look</h2>
+<ul><li><b lang="ja">摘要</b> (notes). If you changed jobs, your old employer's name and pay should be written here. If they aren't, the old pay probably wasn't included.</li>
+<li><b lang="ja">乙欄</b>. A mark here means this was treated as your second job. Tax is taken at a higher rate and no year-end adjustment is done.</li>
+<li><b lang="ja">社会保険料等の金額</b>. The health insurance, pension and employment insurance you paid.</li>
+<li><b lang="ja">中途就・退職</b>. The date you joined or left, if it was during the year.</li></ul>
+<h2>When you should get it</h2>
+<ul><li>Still employed: by January 31, 2027.</li><li>Left during the year: within one month of leaving.</li><li>Lost it, or never got one: ask the company. They can print another.</li></ul>
+<h2>Dates for 2026 income</h2>
+<ul><li><b>February 16 to March 15, 2027</b>: the filing period if you have to file. Any tax you owe is due by March 15 too.</li>
+<li><b>From January 2027</b>: you can send a refund return early. If you weren't required to file, you have until December 31, 2031.</li></ul>
+<h2>More free Japan tools</h2>
+<ul><li><a href="https://kyshepard-books.github.io/japan-tax-refund-5-years.html">Older slips: which years can you still claim?</a></li><li><a href="https://kyshepard-books.github.io/japan-pr-late-tax-pension-health-insurance-audit.html">Permanent residency: check your tax, pension and insurance records</a></li></ul>
+<p><small>Sources, all National Tax Agency and read in December 2026: <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hotei/7411.htm">No. 7411</a> (when the slip is due), <a href="https://www.nta.go.jp/publication/pamph/koho/campaign/r9/Jan/02.htm">returns for employees</a> (who files, and the dates). General information for people living in Japan all year, not tax advice. Your tax office can look at your own slip for free.</small></p>
+<p><small>By Ky Shepard</small></p>
+<script>
+document.getElementById("go").onclick=()=>{
+const v=i=>document.getElementById(i).value,c=i=>document.getElementById(i).checked,o=document.getElementById("out");
+const must=[],may=[];
+if(c("k1"))must.push("Pay above ¥20 million means you file a return yourself, even with one employer.");
+if(c("k2"))must.push("Profit above ¥200,000 outside your salary normally has to go on a return.");
+if(v("j")==="2")must.push("With separate slips, add the pay from the jobs that had no year-end adjustment to any other income. If that comes to more than ¥200,000, you normally have to file.");
+if(v("t")==="y"){
+if(v("a")==="n")may.push("Nobody settled your tax at this job. That's common if you left during the year, and it often means too much was taken.");
+if(c("k3"))may.push("Medical costs: the deduction usually starts above ¥100,000 for the year, after insurance payouts.");
+if(c("k5"))may.push("The first year of the mortgage credit has to be claimed on a return.");}
+if(c("k4"))may.push("Without the one-stop form, donations only count if you put them on a return. Part of the benefit comes off next year's resident tax.");
+o.textContent="";const add=(g,s,p)=>{const e=document.createElement(g);e.textContent=s;(p||o).append(e);return e};
+const list=a=>{const u=add("ul","");a.forEach(s=>add("li",s,u))};
+if(must.length){add("h2","You may have to file");list(must);add("p","The filing period is February 16 to March 15, 2027.")}
+if(may.length){add("h2",must.length?"Also worth claiming":"A return could be worth it");list(may);add("p","Filing doesn't guarantee a refund. Once you file, all your income for the year goes on the return, small side income included.")}
+if(!must.length&&!may.length){add("h2","Probably nothing to do");add("p",v("t")==="n"?"No income tax was taken on this slip, so there's none to give back.":"Your employer settled your tax, and nothing you ticked changes it. Keep the slip for at least five years.")}
+if(!c("k2")&&!must.length)add("p","Side income of ¥200,000 or less may not need a tax return, but city hall still needs to hear about it for resident tax.");
+o.hidden=false;o.focus();o.scrollIntoView({block:"nearest"})};
+</script>
+</main></body></html>
