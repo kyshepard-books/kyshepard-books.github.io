@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inherited Property in Japan: Find Your 2027 Registration Deadline</title>
+<meta name="description" content="Enter the day you learned about the inheritance and get your registration deadline in Japan, the days left, and what to do if you can't finish in time.">
+<link rel="alternate" hreflang="en" href="https://kyshepard-books.github.io/japan-inherited-property-deadline.html">
+<link rel="alternate" hreflang="pt-BR" href="https://kyshepard-books.github.io/heranca-imovel-japao-prazo.html">
+<style>
+body{margin:0;background:#faf8f4;color:#22303c;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.75rem;line-height:1.25;margin:.4em 0}
+h2{font-size:1.25rem;margin:2em 0 .5em}
+.box{background:#fff;border:1px solid #d9d4c8;border-radius:8px;padding:16px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input,select{font:inherit;width:100%;box-sizing:border-box;padding:10px;border:1px solid #8b949b;border-radius:6px;background:#fff;color:inherit}
+small{color:#55626d;display:block}
+button{font:inherit;font-weight:600;margin-top:18px;padding:12px 18px;border:0;border-radius:6px;background:#7a3b2e;color:#fff;cursor:pointer}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid #e4dfd3}
+th{width:52%;font-weight:600}
+.ok{color:#7a3b2e;font-weight:700}.bad{color:#a5371f;font-weight:700}
+a{color:#7a3b2e}
+</style>
+</head>
+<body><main>
+<p><a hreflang="pt" href="heranca-imovel-japao-prazo.html">Em português</a></p>
+<h1>Inherited property in Japan: what is your deadline?</h1>
+<p>Since April 2024, heirs have to register land and buildings they inherit in Japan. For older inheritances the date is March 31, 2027. Enter what you know and the page works out yours.</p>
+<div class="box">
+<label for="m">When did you learn you had inherited the property?</label>
+<select id="m"><option value="old">Before April 1, 2024</option><option value="new">On or after April 1, 2024</option></select>
+<div id="w" hidden><label for="d">The day you learned it</label><input type="date" id="d" min="2024-04-01"></div>
+<label for="v">Day the heirs agreed on a division (optional)</label><input type="date" id="v">
+<button id="go" type="button">Show my deadline</button>
+</div>
+<div class="box" id="out" aria-live="polite" hidden></div>
+<h2>If you can't finish in time</h2>
+<p>One heir can file an <b>heir declaration</b> alone. It needs no seal and no registration tax, and it can be done in a web browser. It meets the 3-year duty for the person who files it.</p><p>It's a holding step. You can't sell or mortgage the property with it, and if the family later agrees on a division, a full registration is due within 3 years of that agreement.</p><p>Missing the date without a good reason can bring a fine of up to 100,000 yen. The Ministry gives examples of good reasons, such as a very large number of heirs or a dispute over a will.</p>
+<h2>What to collect first</h2>
+<ul><li>The property tax bill or old title papers, to identify each plot and building</li><li>The register certificate for each one. Land and house are separate entries</li><li>The family registers that show who the heirs are</li><li>A list of every heir, with where they live and their citizenship</li></ul>
+<p><small>By Ky Shepard. General information, not legal or tax advice. Rules checked against the <a href="https://www.moj.go.jp/EN/MINJI/m_minji07_00004.html">Ministry of Justice of Japan</a> on 15 December 2026. Confirm your own case with the Legal Affairs Bureau or a judicial scrivener. The dates you type stay in your browser.</small></p>
+</main>
+<script>(function(){var L={"loc": "en-US", "err": "Enter the day you learned it.", "r1": "Register the inheritance by", "r2": "Days left", "r3": "Register the division by", "late": "That date has passed. Contact the Legal Affairs Bureau or a judicial scrivener now and explain why.", "soon": "Collecting papers from more than one country often takes months. Ask about an heir declaration now, and keep working on the full registration.", "fine": "You have time to do the full registration. Start with the family registers, which usually take the longest."},$=function(i){return document.getElementById(i)};
+function p(v){if(!v)return null;var a=v.split('-');return Date.UTC(+a[0],a[1]-1,+a[2])}
+function f(t){return new Date(t).toLocaleDateString(L.loc,{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})}
+function add(t){var d=new Date(t),m=d.getUTCMonth();d.setUTCFullYear(d.getUTCFullYear()+3);if(d.getUTCMonth()!==m)d.setUTCDate(0);return d.getTime()}
+var CUT=Date.UTC(2024,3,1),OLD=Date.UTC(2027,2,31);function due(t){return t<CUT?OLD:add(t)}
+$('m').onchange=function(){$('w').hidden=this.value==='old'};
+$('go').onclick=function(){var o=$('out'),e,d=p($('d').value),v=p($('v').value);o.hidden=false;
+if($('m').value==='old')e=OLD;else{if(d===null){o.innerHTML='<p class="bad">'+L.err+'</p>';return}e=due(d)}
+var n=new Date(),left=Math.round((e-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+var h='<tr><th scope="row">'+L.r1+'</th><td class="ok">'+f(e)+'</td></tr>';if(left>=0)h+='<tr><th scope="row">'+L.r2+'</th><td>'+left+'</td></tr>';
+if(v!==null)h+='<tr><th scope="row">'+L.r3+'</th><td>'+f(due(v))+'</td></tr>';
+o.innerHTML='<table>'+h+'</table><p class="'+(left<0?'bad':'')+'">'+(left<0?L.late:left<=120?L.soon:L.fine)+'</p>'}})();</script>
+</body></html>
