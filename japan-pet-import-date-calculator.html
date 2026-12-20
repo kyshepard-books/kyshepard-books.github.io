@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bring a Dog or Cat to Japan: 180-Day Date Calculator</title>
+<meta name="description" content="Enter your pet's vaccine or blood test date and get the earliest day you can land in Japan without quarantine days, plus the 40-day notification deadline.">
+<style>
+body{margin:0;background:#faf8f4;color:#22303c;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.75rem;line-height:1.25;margin:.4em 0}
+h2{font-size:1.25rem;margin:2em 0 .5em}
+.box{background:#fff;border:1px solid #d9d4c8;border-radius:8px;padding:16px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input,select{font:inherit;width:100%;box-sizing:border-box;padding:10px;border:1px solid #8b949b;border-radius:6px;background:#fff;color:inherit}
+small{color:#55626d;display:block}
+button{font:inherit;font-weight:600;margin-top:18px;padding:12px 18px;border:0;border-radius:6px;background:#1f5c57;color:#fff;cursor:pointer}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid #e4dfd3}
+th{width:52%;font-weight:600}
+.ok{color:#1f5c57;font-weight:700}.bad{color:#a5371f;font-weight:700}
+a{color:#1f5c57}
+</style>
+</head>
+<body><main>
+<h1>Bringing a dog or cat to Japan: work out your dates</h1>
+<p>Japan counts 180 days from the day blood is drawn for the rabies antibody test. Land sooner, and your pet spends the missing days in a quarantine facility at your cost. Enter the date you have and the page does the counting.</p>
+
+<div class="box">
+<label for="mode">Where are you now?</label>
+<select id="mode">
+<option value="v1">Not started, or first rabies shot only</option>
+<option value="draw">Blood already drawn for the antibody test</option>
+</select>
+<label for="d" id="dl">Date of the first rabies shot after the microchip</label>
+<input type="date" id="d"><small id="dh">Use a planned date if it hasn't happened yet. Your pet must be at least 91 days old on this date.</small>
+<label for="arr">Planned arrival in Japan (optional)</label>
+<input type="date" id="arr">
+<button id="go" type="button">Show my dates</button>
+</div>
+<div class="box" id="out" aria-live="polite" hidden></div>
+
+<h2>The order that counts</h2>
+<ol>
+<li>Microchip (ISO 11784/11785, 15 digits).</li>
+<li>First rabies shot, on or after the microchip day, at 91 days old or later.</li>
+<li>Second rabies shot, 30 days or more after the first, while the first is still valid.</li>
+<li>Blood draw for the antibody test, on the day of the second shot or later. The result must be 0.5 IU/ml or higher, from a designated lab.</li>
+<li>180 days. The draw day is day 0.</li>
+<li>Advance notification to the Animal Quarantine Service, at least 40 days before arrival.</li>
+<li>Vet check within 10 days before boarding, then government-endorsed certificates.</li>
+</ol>
+<p>Start to finish, that is at least 210 days. A booster that lapses along the way can send you back to the first shot, so check the vaccine's valid-until date against your arrival date.</p>
+
+<h2>Who this page is not for</h2>
+<p>Pets coming from Iceland, Australia, New Zealand, Fiji, Hawaii or Guam follow a different set of rules. <a href="https://www.maff.go.jp/aqs/english/animal/dog/import-free.html">See the official page for those regions.</a></p>
+
+<h2>Keep it all in one place</h2>
+<p>Planning offline? There's also a <a href="https://kyshepard.gumroad.com/l/pet-japan-180-day-calculator">free 180-day timeline on Gumroad</a>.</p>
+
+<p><small>By Ky Shepard. General information, not veterinary or legal advice. Rules checked against the <a href="https://www.maff.go.jp/aqs/english/animal/dog/import-other.html">Animal Quarantine Service of Japan</a> page on 15 December 2026. Confirm your own case with them before you book.</small></p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},DAY=864e5;
+function p(v){if(!v)return null;var a=v.split('-');return Date.UTC(+a[0],a[1]-1,+a[2])}
+function f(t){return new Date(t).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',year:'numeric',month:'short',day:'numeric'})}
+function row(a,b){return '<tr><th scope="row">'+a+'</th><td>'+b+'</td></tr>'}
+$('mode').onchange=function(){var b=this.value==='draw';
+$('dl').textContent=b?'Date the blood was drawn':'Date of the first rabies shot after the microchip';
+$('dh').textContent=b?'The day of the draw, not the day the result came back.':"Use a planned date if it hasn't happened yet. Your pet must be at least 91 days old on this date."};
+$('go').onclick=function(){
+var o=$('out'),d=p($('d').value),a=p($('arr').value),h='',draw;o.hidden=false;
+if(d===null){o.innerHTML='<p class="bad">Enter the first date to see your timeline.</p>';return}
+if($('mode').value==='v1'){draw=d+30*DAY;h+=row('Earliest second rabies shot',f(draw))+row('Earliest blood draw',f(draw)+' (same day is allowed)')}else draw=d;
+var e=draw+180*DAY,x=new Date(draw);x.setUTCFullYear(x.getUTCFullYear()+2);
+h+=row('Earliest arrival with the 180 days done','<span class="ok">'+f(e)+'</span>');
+h+=row('Antibody test valid for 2 years, until about',f(x.getTime()));
+var t=a===null?e:a;
+h+=row('Send the advance notification by',f(t-40*DAY)+(a===null?' (if you arrive on the earliest day)':''));
+h+=row('Vet check: no earlier than',f(t-10*DAY)+' if you board on the arrival date. Count 10 days back from boarding.');
+var m='';
+if(a!==null){var s=Math.round((e-a)/DAY);
+m=s>0?'<p class="bad">Your planned arrival is '+s+' day'+(s>1?'s':'')+' too early. Your pet could be held for the missing days, and you pay for care.</p>':
+a>x.getTime()?'<p class="bad">Your planned arrival is after the antibody test runs out. Ask the Animal Quarantine Service about a new test before you book.</p>':
+'<p class="ok">Your planned arrival clears the 180 days.</p>'}
+o.innerHTML=m+'<table>'+h+'</table><p><small>Also check that the rabies shot is still valid on the day you land.</small></p>'};
+})();
+</script>
+</body></html>
