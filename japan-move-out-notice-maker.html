@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moving Out in Japan: Write Your Notice in Japanese and Get Your Dates</title>
+<meta name="description" content="Fill in your name, room and moving date. Get a polite move-out notice in Japanese with the English underneath, plus your city hall and mail dates.">
+<link rel="canonical" href="https://kyshepard-books.github.io/japan-move-out-notice-maker.html">
+<style>body{margin:0;background:#fbfaf6;color:#22302c;font:17px/1.65 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.75rem;line-height:1.35}h2{font-size:1.25rem;margin:2em 0 .5em}
+.box{background:#fff;border:1px solid #d8d6cb;border-radius:6px;padding:16px;margin:16px 0}label{font-weight:600}
+select,input,textarea{font:inherit;display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #868b80;border-radius:5px;background:#fff;color:inherit;margin:4px 0 14px}
+button{font:inherit;font-weight:600;padding:12px 18px;border:0;border-radius:5px;background:#24564a;color:#fff;cursor:pointer}
+dt{font-weight:600;margin-top:14px}dd{margin:0}a{color:#24564a}li{margin:.4em 0}small{color:#56625c}#out h2{margin-top:0}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #b4690e;outline-offset:2px}</style>
+</head>
+<body><main>
+<h1>Moving out in Japan: write your notice in Japanese and get your dates</h1>
+<p>To end a lease you have to tell the landlord or the management company ahead of time, and the rent usually runs until that notice period is over. Fill this in and you'll get a message you can paste into an email or read from on the phone.</p>
+<div class="box">
+<label for="nm">Your name, as it appears on the lease</label><input id="nm" autocomplete="name">
+<label for="bd">Building name and room number</label><input id="bd" placeholder="サンプルハイツ 203号室">
+<label for="d">The day you want the lease to end</label><input type="date" id="d">
+<label for="p">Notice period in your lease (look for <span lang="ja">解約</span>)</label><select id="p"><option value="1">1 month or 30 days</option><option value="2">2 months</option><option value="3">3 months</option></select>
+<label for="c">Where are you moving?</label><select id="c"><option value="other">To a different city or ward</option><option value="same">Within the same city or ward</option></select>
+<button id="go" type="button">Write my notice</button>
+</div>
+<div class="box" id="out" tabindex="-1" aria-live="polite" hidden></div>
+<h2>Before you send it</h2>
+<ul><li>Some companies only accept their own form (<span lang="ja">解約通知書</span>) or a web page. The message asks about that, so it still works as a first step.</li>
+<li>If your lease is a fixed-term one (<span lang="ja">定期借家</span>), leaving early follows different rules. Read that clause first.</li>
+<li>Keep a copy that shows the date you sent it.</li></ul>
+<h2>What you shouldn't have to pay for</h2>
+<p>The land ministry's guideline says ordinary wear and aging aren't the tenant's bill. Faded wallpaper and dents from furniture are the usual examples. Damage from carelessness is yours, though the share for something like wallpaper drops as it gets older. Your lease can add items such as a cleaning fee, so check the special terms (<span lang="ja">特約</span>).</p>
+<h2>More free Japan tools</h2>
+<ul><li><a href="https://kyshepard-books.github.io/japan-leaving-job-deadlines.html">Leaving a job in Japan: your deadlines</a></li>
+<li><a href="https://kyshepard-books.github.io/japan-gensen-choshu-hyo-reader.html">How to read your tax slip</a></li></ul>
+<p><small>Sources, read in December 2026: <a href="https://www.mlit.go.jp/common/001319688.pdf">model lease</a> and <a href="https://www.mlit.go.jp/jutakukentiku/house/content/001611293.pdf">restoration guideline</a> (Ministry of Land, Infrastructure, Transport and Tourism), <a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00023.html">Immigration Services Agency</a> (address change), <a href="https://www.post.japanpost.jp/service/tenkyo/">Japan Post</a> (mail forwarding). General information, not legal advice. What you type stays in your browser.</small></p>
+<p><small>By Ky Shepard</small></p>
+<script>
+document.getElementById("go").onclick=()=>{
+const g=i=>document.getElementById(i).value.trim(),o=document.getElementById("out");o.textContent="";
+const add=(t,s,p)=>{const e=document.createElement(t);e.textContent=s;(p||o).append(e);return e};
+const show=()=>{o.hidden=false;o.focus();o.scrollIntoView({block:"nearest"})};
+if(!g("d")){add("p","Choose the day you want the lease to end first.");return show()}
+const [y,m,d]=g("d").split("-").map(Number),n=+g("p"),end=new Date(Date.UTC(y,m-1,d)),t=new Date(),now=new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));
+if(end<now){add("p","That day has already passed. Choose a later one.");return show()}
+const f=x=>x.toLocaleDateString("en-US",{weekday:"short",month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
+const mon=(x,k)=>{const Y=x.getUTCFullYear(),M=x.getUTCMonth()+k,last=new Date(Date.UTC(Y,M+1,0)).getUTCDate();return new Date(Date.UTC(Y,M,Math.min(x.getUTCDate(),last)))};
+const plus=(x,k)=>new Date(x.getTime()+k*864e5);
+const by=new Date(Math.min(mon(end,-n),plus(end,-30*n))),late=by<now,nm=g("nm")||"[お名前]",bd=g("bd")||"[建物名・部屋番号]",day=y+"年"+m+"月"+d+"日";
+const ja="お世話になっております。"+bd+"の"+nm+"です。\n"+day+"をもって、賃貸借契約を解約したく、ご連絡いたしました。\n所定の用紙やウェブでの手続きが必要でしたら、教えていただけますでしょうか。\n"+(late?"契約書の予告期間に足りない場合は、いつまでの家賃が必要かも教えてください。\n":"")+"あわせて、退去の立ち会いの日程と、最後の家賃の金額についてもご案内をお願いいたします。\nどうぞよろしくお願いいたします。\n"+nm;
+const en="Hello, this is "+(g("nm")||"[your name]")+" from "+(g("bd")||"[building and room]")+". I'd like to end my lease as of "+f(end)+". If you need me to use your own form or a website, could you let me know? "+(late?"If this is shorter than the notice period in the lease, please also tell me how long I need to pay rent. ":"")+"Please also tell me about the date for the move-out inspection and the amount of my last rent payment.";
+add("h2","Your message");
+const a=add("textarea",ja);a.rows=11;a.lang="ja";a.setAttribute("aria-label","Your notice in Japanese");
+const b=add("button","Copy the Japanese");b.type="button";
+b.onclick=async()=>{try{await navigator.clipboard.writeText(a.value);b.textContent="Copied"}catch(e){a.select();b.textContent="Selected. Now copy it."}};
+add("p","In English: "+en);
+add("h2","Your dates");const l=add("dl","");
+const row=(p,q)=>{add("dt",p,l);add("dd",q,l)};
+if(late)row("Today","The notice is already shorter than your lease asks for. The earliest end date from today is about "+f(new Date(Math.max(mon(now,n),plus(now,30*n))))+". You can still leave on the day you chose, but expect to pay rent up to about then.");
+else row("By "+f(by),"Send the notice so that it arrives by this day. Some leases only end on the last day of a month, so check yours.");
+row("About two weeks before you move","Ask Japan Post to forward your mail. It's free, takes 3 to 7 business days to start, and runs for one year from the day you apply.");
+row("At least a week before","Electricity, gas, water and internet. Ask the gas company if someone has to be there. Book bulky trash pickup earlier than this, above all in March.");
+if(g("c")==="other")row("Before you move","File a moving-out notice (転出届) with your current city hall. With a My Number Card you can do this part online.");
+row("Within 14 days after you move in",(g("c")==="other"?"File a moving-in notice (転入届) at your new city hall.":"File a change of address (転居届) at your city hall.")+" Bring everyone's residence card. Showing it there also covers the address report to immigration. If you move in on "+f(end)+", day 14 is "+f(plus(end,14))+".");
+show()};
+</script>
+</main></body></html>
