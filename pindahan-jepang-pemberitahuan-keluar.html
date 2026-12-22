@@ -35,7 +35,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <h2>Alat gratis lainnya (bahasa Inggris)</h2>
 <ul><li><a href="https://kyshepard-books.github.io/japan-move-out-notice-maker.html">Moving out in Japan (versi bahasa Inggris halaman ini)</a></li>
 <li><a href="https://kyshepard-books.github.io/japan-leaving-job-deadlines.html">Leaving a job in Japan: your deadlines</a></li></ul>
-<p><small>Sumber, dibaca Desember 2026: <a href="https://www.mlit.go.jp/common/001319688.pdf">contoh kontrak sewa</a>, <a href="https://www.mlit.go.jp/jutakukentiku/house/content/001611293.pdf">pedoman pemulihan kondisi kamar</a> (Kementerian Pertanahan, Infrastruktur, Transportasi, dan Pariwisata), <a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00023.html">Badan Imigrasi</a> (perubahan alamat), <a href="https://www.post.japanpost.jp/service/tenkyo/">Japan Post</a> (penerusan surat). Ini informasi umum, bukan nasihat hukum. Data yang Anda masukkan hanya tersimpan di browser Anda.</small></p>
+<p><small>Sumber, dibaca Desember 2026: <a href="https://www.mlit.go.jp/common/001319688.pdf">contoh kontrak sewa</a>, <a href="https://www.mlit.go.jp/jutakukentiku/house/content/001611293.pdf">pedoman pemulihan kondisi kamar</a> (Kementerian Pertanahan, Infrastruktur, Transportasi, dan Pariwisata), <a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00023.html">Badan Imigrasi</a> (perubahan alamat) dan <a href="https://www.post.japanpost.jp/service/tenkyo/">Japan Post</a> (penerusan surat). Ini informasi umum, bukan nasihat hukum. Data yang Anda masukkan hanya tersimpan di browser Anda.</small></p>
 <p><small>Ky Shepard</small></p>
 <script>
 document.getElementById("go").onclick=()=>{
@@ -43,13 +43,13 @@ const g=i=>document.getElementById(i).value.trim(),o=document.getElementById("ou
 const add=(t,s,p)=>{const e=document.createElement(t);e.textContent=s;(p||o).append(e);return e};
 const show=()=>{o.hidden=false;o.focus();o.scrollIntoView({block:"nearest"})};
 if(!g("d")){add("p","Pilih dulu tanggal Anda ingin mengakhiri kontrak.");return show()}
-const [y,m,d]=g("d").split("-").map(Number),n=Number(g("p")),end=new Date(Date.UTC(y,m-1,d)),t=new Date(),now=new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));
+const [y,m,d]=g("d").split("-").map(Number),n=+g("p"),end=new Date(Date.UTC(y,m-1,d)),t=new Date(),now=new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));
 if(end<now){add("p","Tanggal itu sudah lewat. Pilih tanggal setelah hari ini.");return show()}
 const f=x=>x.getUTCDate()+"/"+(x.getUTCMonth()+1)+"/"+x.getUTCFullYear();
 const mon=(x,k)=>{const Y=x.getUTCFullYear(),M=x.getUTCMonth()+k,last=new Date(Date.UTC(Y,M+1,0)).getUTCDate();return new Date(Date.UTC(Y,M,Math.min(x.getUTCDate(),last)))};
 const plus=(x,k)=>new Date(x.getTime()+k*864e5);
 const by=new Date(Math.min(mon(end,-n),plus(end,-30*n))),late=by<now,nm=g("nm")||"[お名前]",bd=g("bd")||"[建物名・部屋番号]",day=y+"年"+m+"月"+d+"日";
-const ja="お世話になっております。\n"+bd+"の"+nm+"です。\n"+day+"をもって、賃貸借契約を解約したく、ご連絡いたしました。\n所定の用紙やウェブでの手続きが必要でしたら、教えていただけますでしょうか。\n"+(late?"契約書の予告期間に足りない場合は、いつまでの家賃が必要かも教えてください。\n":"")+"あわせて、退去時の立会いの日程と、最後の家賃の金額についてもご案内いただけますと幸いです。\nどうぞよろしくお願いいたします。\n"+nm;
+const ja="お世話になっております。"+bd+"の"+nm+"です。\n"+day+"をもって、賃貸借契約を解約したく、ご連絡いたしました。\n所定の用紙やウェブでの手続きが必要でしたら、教えていただけますでしょうか。\n"+(late?"契約書の予告期間に足りない場合は、いつまでの家賃が必要かも教えてください。\n":"")+"あわせて、退去時の立会いの日程と、最後の家賃の金額についてもご案内いただけますと幸いです。\nどうぞよろしくお願いいたします。\n"+nm;
 const tr="Dengan hormat, saya "+(g("nm")||"[nama Anda]")+", penyewa "+(g("bd")||"[gedung dan nomor kamar]")+". Saya ingin mengakhiri kontrak sewa per tanggal "+f(end)+". Jika perlu memakai formulir khusus atau prosedur di situs web, mohon beri tahu saya. "+(late?"Jika kurang dari masa pemberitahuan di kontrak, mohon beri tahu sampai kapan saya harus membayar sewa. ":"")+"Mohon juga informasi jadwal pemeriksaan pindah keluar dan jumlah sewa terakhir.";
 add("h2","Pesan Anda");
 const a=add("textarea",ja);a.rows=11;a.lang="ja";a.setAttribute("aria-label","Pesan dalam bahasa Jepang");
@@ -61,9 +61,10 @@ const row=(p,q)=>{add("dt",p,l);add("dd",q,l)};
 if(late)row("Hari ini","Waktu pemberitahuan dari Anda yang diminta kontrak. Jika dihitung dari hari ini, tanggal berakhir paling cepat sekitar "+f(new Date(Math.max(mon(now,n),plus(now,30*n))))+". Jika Anda tetap pindah pada tanggal yang dipilih, Anda mungkin harus membayar sewa sampai tanggal pemberitahuan itu.");
 else row("Paling lambat "+f(by),"Kirim pemberitahuan Anda. Tanggal yang bisa berakhir di akhir bulan, jadi periksa kontrak Anda.");
 row(f(end),"Tanggal kontrak berakhir. Kembalikan kunci dan ikut pemeriksaan pindah keluar. Ambil foto tiap ruangan sebelum keluar.");
-if(g("c")==="other"){row("14 hari sebelum sampai 14 hari sesudah pindah","Lapor keluar di balai kota lama (転出届). Anda akan menerima surat keterangan pindah keluar.");row("Dalam 14 hari setelah tiba","Lapor masuk di balai kota baru (転入届) dengan surat keterangan itu. Kartu izin tinggal juga diperbarui di sana.")}
-else row("Dalam 14 hari setelah pindah","Lapor pindah alamat di balai kota Anda (転居届). Kartu izin tinggal juga diperbarui di sana.");
-row("Setelah pindah","Minta Japan Post meneruskan surat Anda (転送届, gratis 1 tahun), dan beri tahu bank, perusahaan ponsel, dan kantor tempat kerja Anda alamat baru.");
+row("Paling lambat "+f(plus(end,14)),g("c")==="other"?"Lapor keluar di balai kota lama (転出届). Anda akan menerima surat keterangan pindah keluar.":"Lapor pindah alamat di balai kota Anda (転居届). Kartu izin tinggal juga diperbarui di sana.");
+if(g("c")==="other")row("Dalam 14 hari setelah tiba","Lapor masuk di balai kota baru (転入届) dengan surat keterangan pindah keluar itu. Kartu izin tinggal juga diperbarui di sana.");
+row("Minta Japan Post meneruskan surat Anda","Isi formulir penerusan surat (転送届, gratis 1 tahun). Anda bisa mengurusnya di kantor pos atau lewat internet.");
+row("Beri tahu alamat baru","Bank, perusahaan ponsel, perusahaan asuransi, dan kantor tempat kerja Anda. Untuk layanan di luar Jepang, periksa apakah alamat Indonesia masih tercatat di sana.");
 show()};
 </script>
 </main></body></html>
